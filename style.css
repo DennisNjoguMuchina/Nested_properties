@@ -1,0 +1,757 @@
+/* ========================================
+   NESTEAD PROPERTIES - WHATSAPP STYLE
+   Sapphire Veil Luxury Theme
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    /* Sapphire Veil Luxury Colors */
+    --sapphire-deep: #1a1f3a;
+    --sapphire-rich: #2d3561;
+    --sapphire-bright: #4a5f9d;
+    --sapphire-light: #6b7fb8;
+    --gold-accent: #d4af37;
+    --gold-light: #f0d78c;
+    --cream: #f5f1e8;
+    --white: #ffffff;
+    --text-dark: #1a1f3a;
+    --text-light: #6b7fb8;
+    --success: #2ecc71;
+    --shadow: rgba(26, 31, 58, 0.15);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    overflow: hidden;
+    height: 100vh;
+}
+
+/* ========================================
+   WHATSAPP CONTAINER
+   ======================================== */
+
+.whatsapp-container {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--cream);
+}
+
+/* ========================================
+   CHAT HEADER
+   ======================================== */
+
+.chat-header {
+    background: linear-gradient(135deg, var(--sapphire-deep) 0%, var(--sapphire-rich) 100%);
+    color: var(--white);
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px var(--shadow);
+    z-index: 10;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.brand-logo {
+    width: 50px;
+    height: 50px;
+    background: var(--gold-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--sapphire-deep);
+    box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+}
+
+.brand-info h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.2rem;
+}
+
+.brand-tagline {
+    font-size: 0.85rem;
+    opacity: 0.9;
+    color: var(--gold-light);
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: none;
+    color: var(--white);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.header-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: rotate(180deg);
+}
+
+.status-badge {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.status-text {
+    font-size: 0.85rem;
+    font-weight: 500;
+}
+
+/* ========================================
+   MESSAGES CONTAINER
+   ======================================== */
+
+.messages-container {
+    flex: 1;
+    overflow-y: auto;
+    background-image: 
+        linear-gradient(rgba(245, 241, 232, 0.9), rgba(245, 241, 232, 0.9)),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%234a5f9d' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    padding: 2rem;
+}
+
+.messages-wrapper {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.date-divider {
+    text-align: center;
+    margin: 1.5rem 0;
+}
+
+.date-divider span {
+    background: var(--sapphire-light);
+    color: var(--white);
+    padding: 0.4rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+/* ========================================
+   MESSAGE BUBBLES
+   ======================================== */
+
+.message {
+    display: flex;
+    margin-bottom: 0.5rem;
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message.user {
+    justify-content: flex-end;
+}
+
+.message.ai {
+    justify-content: flex-start;
+}
+
+.message-bubble {
+    max-width: 65%;
+    padding: 0.8rem 1.2rem;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 2px 5px var(--shadow);
+}
+
+.message.user .message-bubble {
+    background: linear-gradient(135deg, var(--sapphire-bright) 0%, var(--sapphire-light) 100%);
+    color: var(--white);
+    border-bottom-right-radius: 4px;
+}
+
+.message.ai .message-bubble {
+    background: var(--white);
+    color: var(--text-dark);
+    border-bottom-left-radius: 4px;
+}
+
+.message-text {
+    line-height: 1.5;
+    word-wrap: break-word;
+}
+
+.message-time {
+    font-size: 0.7rem;
+    opacity: 0.7;
+    margin-top: 0.3rem;
+    text-align: right;
+}
+
+/* ========================================
+   TYPING INDICATOR
+   ======================================== */
+
+.typing-indicator {
+    display: flex;
+    gap: 5px;
+    padding: 1rem 1.2rem;
+}
+
+.typing-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--sapphire-light);
+    border-radius: 50%;
+    animation: typingBounce 1.4s infinite ease-in-out;
+}
+
+.typing-dot:nth-child(1) { animation-delay: 0s; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    30% {
+        transform: translateY(-10px);
+        opacity: 1;
+    }
+}
+
+/* ========================================
+   PROPERTY CAROUSEL
+   ======================================== */
+
+.properties-carousel-wrapper {
+    margin: 0.5rem 0;
+    max-width: 100%;
+}
+
+.carousel-header {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.properties-carousel {
+    display: flex;
+    gap: 1rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: var(--sapphire-light) transparent;
+}
+
+.properties-carousel::-webkit-scrollbar {
+    height: 6px;
+}
+
+.properties-carousel::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.properties-carousel::-webkit-scrollbar-thumb {
+    background: var(--sapphire-light);
+    border-radius: 3px;
+}
+
+/* ========================================
+   PROPERTY CARD (Minimal View)
+   ======================================== */
+
+.property-card {
+    min-width: 280px;
+    max-width: 280px;
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 2px solid transparent;
+}
+
+.property-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow);
+    border-color: var(--gold-accent);
+}
+
+.property-card.selected {
+    border-color: var(--gold-accent);
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+}
+
+.property-image {
+    width: 100%;
+    height: 180px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.property-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--white);
+    backdrop-filter: blur(10px);
+}
+
+.badge-budget { background: rgba(46, 204, 113, 0.9); }
+.badge-value { background: rgba(52, 152, 219, 0.9); }
+.badge-standard { background: rgba(241, 196, 15, 0.9); }
+.badge-premium { background: rgba(212, 175, 55, 0.9); }
+
+.property-info {
+    padding: 1rem;
+}
+
+.property-title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.property-location {
+    font-size: 0.85rem;
+    color: var(--text-light);
+    margin-bottom: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.property-features {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--text-light);
+}
+
+.property-features span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.property-price {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--sapphire-deep);
+    margin-bottom: 0.5rem;
+    font-family: 'Playfair Display', serif;
+}
+
+.property-actions {
+    display: flex;
+    gap: 8px;
+    padding-top: 0.5rem;
+    border-top: 1px solid rgba(107, 127, 184, 0.1);
+}
+
+.whatsapp-btn {
+    flex: 1;
+    background: #25D366;
+    color: white;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: all 0.3s;
+}
+
+.whatsapp-btn:hover {
+    background: #20ba5a;
+    transform: scale(1.02);
+}
+
+.details-btn {
+    flex: 1;
+    background: var(--sapphire-bright);
+    color: white;
+    border: none;
+    padding: 0.6rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.3s;
+}
+
+.details-btn:hover {
+    background: var(--sapphire-deep);
+}
+
+/* ========================================
+   EXPANDED PROPERTY DETAILS
+   ======================================== */
+
+.property-details-expanded {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin: 0.5rem 0;
+    box-shadow: 0 4px 15px var(--shadow);
+    animation: expandIn 0.3s ease;
+}
+
+@keyframes expandIn {
+    from {
+        opacity: 0;
+        max-height: 0;
+    }
+    to {
+        opacity: 1;
+        max-height: 1000px;
+    }
+}
+
+.detail-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    margin-bottom: 1rem;
+}
+
+.detail-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--sapphire-deep);
+    font-family: 'Playfair Display', serif;
+}
+
+.detail-price {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--gold-accent);
+    font-family: 'Playfair Display', serif;
+}
+
+.detail-image {
+    width: 100%;
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(107, 127, 184, 0.05);
+    border-radius: 8px;
+}
+
+.detail-item i {
+    color: var(--sapphire-bright);
+    font-size: 1.2rem;
+}
+
+.detail-item-text {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+}
+
+.amenities-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0;
+}
+
+.amenity-tag {
+    background: var(--sapphire-bright);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.contact-agent-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #25D366 0%, #20ba5a 100%);
+    color: white;
+    border: none;
+    padding: 1rem;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: all 0.3s;
+}
+
+.contact-agent-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+}
+
+/* ========================================
+   CHAT INPUT AREA
+   ======================================== */
+
+.chat-input-area {
+    background: var(--white);
+    padding: 1rem 2rem;
+    border-top: 1px solid rgba(107, 127, 184, 0.1);
+    box-shadow: 0 -2px 10px var(--shadow);
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.attach-btn {
+    background: none;
+    border: none;
+    color: var(--sapphire-light);
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.attach-btn:hover {
+    color: var(--sapphire-bright);
+    transform: scale(1.1);
+}
+
+#messageInput {
+    flex: 1;
+    padding: 1rem 1.5rem;
+    border: 2px solid rgba(107, 127, 184, 0.2);
+    border-radius: 25px;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s;
+    background: var(--cream);
+}
+
+#messageInput:focus {
+    border-color: var(--sapphire-bright);
+    background: var(--white);
+}
+
+.send-btn {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, var(--sapphire-bright) 0%, var(--sapphire-light) 100%);
+    border: none;
+    border-radius: 50%;
+    color: var(--white);
+    font-size: 1.2rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+}
+
+.send-btn:hover {
+    transform: scale(1.1);
+    background: linear-gradient(135deg, var(--sapphire-deep) 0%, var(--sapphire-bright) 100%);
+}
+
+.send-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   QUICK ACTIONS
+   ======================================== */
+
+.quick-actions {
+    display: flex;
+    gap: 0.8rem;
+    overflow-x: auto;
+    padding: 0.5rem 0;
+    scrollbar-width: none;
+}
+
+.quick-actions::-webkit-scrollbar {
+    display: none;
+}
+
+.quick-btn {
+    background: var(--cream);
+    border: 2px solid var(--sapphire-light);
+    color: var(--sapphire-deep);
+    padding: 0.6rem 1.2rem;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s;
+}
+
+.quick-btn:hover {
+    background: var(--sapphire-bright);
+    color: var(--white);
+    border-color: var(--sapphire-bright);
+    transform: translateY(-2px);
+}
+
+.quick-btn i {
+    font-size: 1rem;
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .chat-header {
+        padding: 1rem;
+    }
+
+    .brand-info h1 {
+        font-size: 1.2rem;
+    }
+
+    .messages-container {
+        padding: 1rem;
+    }
+
+    .message-bubble {
+        max-width: 85%;
+    }
+
+    .property-card {
+        min-width: 240px;
+        max-width: 240px;
+    }
+
+    .chat-input-area {
+        padding: 1rem;
+    }
+
+    .quick-actions {
+        gap: 0.5rem;
+    }
+
+    .quick-btn {
+        padding: 0.5rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ========================================
+   SCROLLBAR STYLING
+   ======================================== */
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--sapphire-light);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--sapphire-bright);
+}

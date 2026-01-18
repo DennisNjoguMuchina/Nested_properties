@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NESTEAD Properties - AI Property Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Supabase JavaScript Client -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+    <!-- Full Screen WhatsApp-Style Chat -->
+    <div class="whatsapp-container">
+        <!-- Chat Header -->
+        <div class="chat-header">
+            <div class="header-left">
+                <div class="brand-logo">
+                    <i class="fas fa-building"></i>
+                </div>
+                <div class="brand-info">
+                    <h1>NESTEAD Properties</h1>
+                    <p class="brand-tagline">AI Property Assistant</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="header-btn" title="Reset Chat" onclick="resetConversation()">
+                    <i class="fas fa-redo"></i>
+                </button>
+                <div class="status-badge">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Online</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Messages Area -->
+        <div class="messages-container" id="messagesContainer">
+            <div class="messages-wrapper" id="messagesWrapper">
+                <!-- Welcome Message -->
+                <div class="date-divider">
+                    <span>Today</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chat Input Area -->
+        <div class="chat-input-area">
+            <div class="input-wrapper">
+                <button class="attach-btn" title="Attach">
+                    <i class="fas fa-paperclip"></i>
+                </button>
+                <input 
+                    type="text" 
+                    id="messageInput" 
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                />
+                <button class="send-btn" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            <div class="quick-actions">
+                <button class="quick-btn" data-message="Show me budget apartments under 30k">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <span>Budget Options</span>
+                </button>
+                <button class="quick-btn" data-message="I need a quiet 2 bedroom apartment">
+                    <i class="fas fa-bed"></i>
+                    <span>2 Bedroom</span>
+                </button>
+                <button class="quick-btn" data-message="Pet friendly apartments">
+                    <i class="fas fa-paw"></i>
+                    <span>Pet Friendly</span>
+                </button>
+                <button class="quick-btn" data-message="Show me all available properties">
+                    <i class="fas fa-list"></i>
+                    <span>View All</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
