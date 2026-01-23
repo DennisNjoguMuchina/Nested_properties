@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>NESTEAD Properties - AI Property Assistant</title>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -10,6 +10,9 @@
     
     <!-- Supabase JavaScript Client -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- jsPDF for PDF generation - Updated CDN links -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
     <!-- Full Screen WhatsApp-Style Chat -->
@@ -18,7 +21,7 @@
         <div class="chat-header">
             <div class="header-left">
                 <div class="brand-logo">
-                    <i class="fas fa-building"></i>
+                    <img src="nplogo-bg.png" alt="NESTEAD" class="logo-img">
                 </div>
                 <div class="brand-info">
                     <h1>NESTEAD Properties</h1>
@@ -26,6 +29,9 @@
                 </div>
             </div>
             <div class="header-right">
+                <button class="header-btn" title="Download Chat as PDF" onclick="downloadChatAsPDF()">
+                    <i class="fas fa-file-pdf"></i>
+                </button>
                 <button class="header-btn" title="Reset Chat" onclick="resetConversation()">
                     <i class="fas fa-redo"></i>
                 </button>
@@ -80,6 +86,14 @@
                     <span>View All</span>
                 </button>
             </div>
+        </div>
+    </div>
+
+    <!-- PDF Generation Loading Overlay -->
+    <div id="pdfLoadingOverlay" class="pdf-loading-overlay" style="display: none;">
+        <div class="pdf-loading-content">
+            <div class="pdf-spinner"></div>
+            <p>Generating your PDF...</p>
         </div>
     </div>
 
